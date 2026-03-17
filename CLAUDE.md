@@ -29,6 +29,29 @@ pip install -r requirements.txt
 
 **`config.CHART_THEME`** is read at function call time (not import time) by chart builders, so the runtime mutation in `app.py` propagates correctly.
 
+## GitHub Repository
+
+Repositório: **https://github.com/Nunes2705/dashboard-acoes-b3**
+
+### Auto-sync
+O script `auto_sync.sh` monitora alterações no projeto e faz commit+push automático para o GitHub.
+
+Para iniciar o monitoramento, execute em um terminal separado:
+
+```bash
+./auto_sync.sh
+```
+
+O script usa `fswatch` para detectar mudanças e executa `git add -A && git commit && git push` automaticamente.
+Para parar: `Ctrl+C`.
+
+### Sincronização manual
+```bash
+git add -A
+git commit -m "sua mensagem"
+git push origin master
+```
+
 ## Key Decisions
 
 - **Tickers use Yahoo Finance suffix `.SA`** (e.g. `PETR4.SA`) — required for B3 stocks.
